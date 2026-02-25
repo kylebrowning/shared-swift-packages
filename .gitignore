@@ -1,0 +1,10 @@
+.DS_Store
+/.build
+/Packages/*/Package.resolved
+/Server/.build
+/Server/Package.resolved
+/Server/db.sqlite
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.swiftpm/
