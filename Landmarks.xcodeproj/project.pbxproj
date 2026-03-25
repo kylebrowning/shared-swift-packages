@@ -104,7 +104,7 @@
 			mainGroup = E679160C2F2522E9002599D8;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				E6SHARED032F252300002599 /* XCLocalSwiftPackageReference "../Packages/LandmarksShared" */,
+				E6SHARED032F252300002599 /* XCLocalSwiftPackageReference "Packages/LandmarksShared" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E67916162F2522E9002599D8 /* Products */;
@@ -365,9 +365,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		E6SHARED032F252300002599 /* XCLocalSwiftPackageReference "../Packages/LandmarksShared" */ = {
+		E6SHARED032F252300002599 /* XCLocalSwiftPackageReference "Packages/LandmarksShared" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../Packages/LandmarksShared";
+			relativePath = "Packages/LandmarksShared";
 		};
 /* End XCLocalSwiftPackageReference section */
 
