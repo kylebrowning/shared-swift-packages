@@ -72,16 +72,26 @@ extension LandmarkService {
                         await store.setLandmarks(cached, source: .cache)
                     } else {
                         await store.setLoading()
-                        let landmarks = try await fetchFromNetwork(client: client, baseURL: baseURL)
-                        await cache.set(landmarks)
-                        await store.setLandmarks(landmarks, source: .network)
+                        do {
+                            let landmarks = try await fetchFromNetwork(client: client, baseURL: baseURL)
+                            await cache.set(landmarks)
+                            await store.setLandmarks(landmarks, source: .network)
+                        } catch {
+                            await store.setError(error)
+                            throw error
+                        }
                     }
 
                 case .networkOnly:
                     await store.setLoading()
-                    let landmarks = try await fetchFromNetwork(client: client, baseURL: baseURL)
-                    await cache.set(landmarks)
-                    await store.setLandmarks(landmarks, source: .network)
+                    do {
+                        let landmarks = try await fetchFromNetwork(client: client, baseURL: baseURL)
+                        await cache.set(landmarks)
+                        await store.setLandmarks(landmarks, source: .network)
+                    } catch {
+                        await store.setError(error)
+                        throw error
+                    }
 
                 case .cacheOnly:
                     if let cached = await cache.getValue([Landmark].self, id: [Landmark].cacheIdentifier) {
@@ -133,7 +143,7 @@ extension LandmarkService {
                     description: landmark.description,
                     imageName: landmark.imageName,
                     isFeatured: !landmark.isFeatured,
-                    category: landmark.category.rawValue
+                    category: landmark.category.rawValue.lowercased()
                 )
 
                 _ = try await client.send(
